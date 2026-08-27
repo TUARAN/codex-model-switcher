@@ -1,0 +1,9 @@
+.DS_Store
+build/
+dist/
+*.before-provider-switch
+*.log
+.env
+.env.*
+*.key
+*.pem

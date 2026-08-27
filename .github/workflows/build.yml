@@ -1,0 +1,21 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test config rewriting
+        run: chmod +x build.sh scripts/* && ./scripts/test-switch.sh
+      - name: Check repository for secrets
+        run: ./scripts/check-secrets.sh
+      - name: Build universal app
+        run: ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Codex-Model-Switcher-macOS
+          path: dist/*.zip
